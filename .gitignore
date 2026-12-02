@@ -1,0 +1,35 @@
+# .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+appsettings.Local.json
+publish/
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+
+# Node / React (Vite)
+node_modules/
+web/dist/
+web/.env
+web/.env.local
+web/.env.*.local
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Artifacts / Logs
+*.log
+api/src/EventManagement.Api/wwwroot/

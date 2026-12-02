@@ -1,0 +1,54 @@
+name: CD - Deploy to Azure App Service
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    name: Build Full-Stack App & Deploy to Azure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Restore & Test API
+        working-directory: api
+        run: |
+          dotnet restore EventManagement.sln
+          dotnet build EventManagement.sln -c Release --no-restore
+          dotnet test EventManagement.sln -c Release --no-build
+
+      - name: Build React SPA
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Copy SPA bundle into API wwwroot
+        run: |
+          mkdir -p api/src/EventManagement.Api/wwwroot
+          cp -r web/dist/* api/src/EventManagement.Api/wwwroot/
+
+      - name: Publish ASP.NET Core Web API
+        run: dotnet publish api/src/EventManagement.Api/EventManagement.Api.csproj -c Release -o ./publish --no-restore
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ secrets.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./publish

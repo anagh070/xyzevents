@@ -1,0 +1,11 @@
+@EventManagement.Api_HostAddress = http://localhost:5110
+
+GET {{EventManagement.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{EventManagement.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

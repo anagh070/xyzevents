@@ -1,6 +1,6 @@
-# XYZ Events — Event Management System
+# Prasangh Events — Event Management System
 
-A full-stack Event Management System built for **XYZ Events Pvt Ltd** to replace manual Excel sheets, emails, and Teams registrations with role-based access control, JWT authentication, event lifecycle management, seat-capped bookings, and dashboard reporting.
+A full-stack Event Management System built for **Prasangh Events** (capstone case study: XYZ Events Pvt Ltd) to replace manual Excel sheets, emails, and Teams registrations with role-based access control, JWT authentication, event lifecycle management, seat-capped bookings, and dashboard reporting.
 
 ---
 
@@ -219,8 +219,8 @@ Click **Apply** / **Save**. (Using `/home/data/` keeps the SQLite database outsi
 
 ### Step 4: Trigger Deployment
 Merge `develop` into `main` (or push to `main`). Check the **Actions** tab in GitHub, wait for **CD - Deploy to Azure App Service** to turn green, and verify:
-- `https://<your-app-name>.azurewebsites.net/health` returns `{"status":"healthy",...}`
-- `https://<your-app-name>.azurewebsites.net/` loads the React UI.
+- `https://xyz-events-anagh-fqdkaxgbg7c2e6ft.westus3-01.azurewebsites.net/health` returns `{"status":"healthy",...}`
+- `https://xyz-events-anagh-fqdkaxgbg7c2e6ft.westus3-01.azurewebsites.net/` loads the React UI.
 
 ---
 

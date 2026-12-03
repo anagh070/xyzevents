@@ -55,7 +55,7 @@ export default function RegisterPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@xyzevents.com"
+            placeholder="you@prasanghevents.com"
           />
         </div>
 

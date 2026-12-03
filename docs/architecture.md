@@ -1,8 +1,8 @@
-# Architecture Notes — XYZ Events Management System
+# Architecture Notes — Prasangh Events Management System
 
 ## 1. Overview
 
-The Event Management System replaces manual Excel sheets, emails, and Teams registrations for **XYZ Events Pvt Ltd** with a role-based full-stack web application.
+The Event Management System replaces manual Excel sheets, emails, and Teams registrations for **Prasangh Events** (capstone case study: XYZ Events Pvt Ltd) with a role-based full-stack web application.
 
 - **Backend (`api/`):** ASP.NET Core Web API (.NET 11) structured in Clean Architecture layers (`Domain`, `Application`, `Infrastructure`, `Api`) plus xUnit tests (`UnitTests`).
 - **Database:** SQLite via Entity Framework Core (zero local database server setup; easy persistence on Azure App Service).

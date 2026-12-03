@@ -18,7 +18,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-links">
         <NavLink to="/events" className="navbar-brand">
-          XYZ Events
+          Prasangh Events
         </NavLink>
         <NavLink to="/events">Browse Events</NavLink>
         {isParticipant && <NavLink to="/my-bookings">My Bookings</NavLink>}

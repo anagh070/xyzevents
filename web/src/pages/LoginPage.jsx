@@ -32,7 +32,7 @@ export default function LoginPage() {
   return (
     <div className="card auth-card">
       <h1>Login</h1>
-      <p className="muted">Sign in to XYZ Events Management System</p>
+      <p className="muted">Sign in to Prasangh Events Management System</p>
 
       {error && <div className="alert alert-error">{error}</div>}
 
@@ -45,7 +45,7 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@xyzevents.com"
+            placeholder="you@prasanghevents.com"
           />
         </div>
 
